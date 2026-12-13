@@ -344,7 +344,7 @@ test('quality options explain what changes for each animation format', async ({ 
   ]);
   await expect(page.locator('#animation-gif-warning')).toBeHidden();
   const options = page.locator('#animation-quality option');
-  await expect(options).toHaveText(['Low · ½ size', 'Balanced · ⅔ size', 'Full size']);
+  await expect(options).toHaveText(['Low · ½ scale', 'Balanced · ⅔ scale', 'Full scale']);
   await page.locator('#animation-output-format').selectOption('webp');
   await expect(options).toHaveText(['Low · 70', 'Balanced · 90', 'Full · lossless']);
   await page.locator('#animation-output-format').selectOption('apng');
