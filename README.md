@@ -28,25 +28,23 @@ test this with e.g. `php -S localhost:8000`.
 
 ## Animated images
 
-Animated GIF, WebP, and PNG (APNG) templates can be selected from the gallery or
-uploaded. Text, drawings, and added images are applied to every frame. Output
-defaults to the template's format, but GIF, WebP, and APNG can be selected in
-the editor. Export preserves source timing and loop behavior. Animated
-templates remain paused in the editor and have a frame-accurate timeline
-beneath the image. **Start Changes Here** creates an editable segment beginning
-at the selected frame; each segment keeps its own complete text, drawing, and
-image-overlay state. If no split is created, edits continue to apply to the
-entire animation.
+Choose an animated GIF, WebP or PNG (APNG) from the gallery or upload one. Scrub the timeline to see each frame. By default, edits apply to the whole animation. To change the caption partway through, go to the first frame that needs the new caption and click **Start Changes Here**. The new segment gets its own copy of the text, drawings and images.
 
-Animation processing runs locally in the browser. The required codecs and
-workers are included under `server/vendors`, so end users do not need Node.js,
-npm, or an internet connection. To keep decoding and export from exhausting browser
-memory, animated images are limited to 50 MB, 300 frames, 4096 pixels per source
-dimension, 4 source megapixels, 40 million decoded pixel-frames, and an estimated
-192 MB combined RGBA working set for decoded source and full-quality output
-frames. Output is preserved at its original resolution when it is at most 2048
-pixels per side and 2 megapixels; larger accepted animations are resized without
-dropping frames.
+### Export quality
+
+The output format starts out the same as the template. Changing the format resets **Quality** to that format's default.
+
+| Format | Low | Balanced | Full |
+| --- | --- | --- | --- |
+| GIF | Half width and height, 64 colors | Two-thirds width and height | Full output size (default) |
+| WebP | Lossy, quality 70 | Lossy, quality 90 (default) | Lossless |
+| APNG | Up to 128 colors | Up to 256 colors (default) | Full color |
+
+Full-quality WebP and APNG can take longer to encode. Converting to GIF can change transparency, colors and frame timing.
+
+The browser processes animations locally. It scales the output to fit 2048 pixels per side and 2 megapixels before applying the quality setting. If a file won't open, try shortening it or reducing the frame dimensions.
+
+Input limits are 50 MB, 300 frames, 4096 pixels per side, 4 megapixels per frame and 40 million pixels across all frames. Decoded frames and full-size output frames together must fit in 192 MiB.
 
 ### Firefox WebP downloads
 
@@ -58,10 +56,7 @@ open **Settings → General → Files and Applications → Applications**, find
 
 ## Browser tests
 
-The Playwright smoke tests require Node.js 20 or newer and exercise the editor
-in Chromium. They use a small
-local test server that reproduces the directory listing expected by the app;
-it is not part of the production runtime.
+The Playwright tests run in Chromium with a local server. Use Node.js 20 or newer.
 
 ```shell
 npm install
