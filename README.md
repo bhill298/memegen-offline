@@ -36,11 +36,11 @@ The output format starts out the same as the template. Changing the format reset
 
 | Format | Low | Balanced | Full |
 | --- | --- | --- | --- |
-| GIF | Half width and height, 64 colors | Two-thirds width and height | Full output size (default) |
+| GIF | ½ scale, 64 colors | ⅔ scale | Full scale (default) |
 | WebP | Lossy, quality 70 | Lossy, quality 90 (default) | Lossless |
 | APNG | Up to 128 colors | Up to 256 colors (default) | Full color |
 
-Full-quality WebP and APNG can take longer to encode. Converting to GIF can change transparency, colors and frame timing.
+GIF scale applies to both width and height. At ½ scale, a 640×480 GIF exports at 320×240. Full-quality WebP and APNG can take longer to encode. Converting to GIF can change transparency, colors and frame timing.
 
 The browser processes animations locally. It scales the output to fit 2048 pixels per side and 2 megapixels before applying the quality setting. If a file won't open, try shortening it or reducing the frame dimensions.
 
