@@ -328,7 +328,7 @@ test('ignores overlapping custom-template selections while preparing an editor',
   await expect(page.locator('#meme-canvas')).toHaveCount(1);
 });
 
-test('quality controls appear only for animations and explain slow full-quality encoding', async ({ page }) => {
+test('quality options explain what changes for each animation format', async ({ page }) => {
   await openEditor(page);
   await expect(page.locator('#animation-quality-controls')).toBeHidden();
 
@@ -343,15 +343,12 @@ test('quality controls appear only for animations and explain slow full-quality 
     'GIF (same as source)', 'WebP', 'APNG',
   ]);
   await expect(page.locator('#animation-gif-warning')).toBeHidden();
-  await expect(page.locator('#animation-quality')).toHaveAttribute(
-    'title',
-    'Lower quality reduces file size and encoding time. Full-quality APNG and WebP encoding is slow.'
-  );
-  await expect(page.locator('label[for="animation-quality"]')).toHaveAttribute(
-    'title',
-    'Lower quality reduces file size and encoding time. Full-quality APNG and WebP encoding is slow.'
-  );
-  await expect(page.locator('#animation-quality-help')).toHaveCount(0);
+  const options = page.locator('#animation-quality option');
+  await expect(options).toHaveText(['Low · ½ size', 'Balanced · ⅔ size', 'Full size']);
+  await page.locator('#animation-output-format').selectOption('webp');
+  await expect(options).toHaveText(['Low · 70', 'Balanced · 90', 'Full · lossless']);
+  await page.locator('#animation-output-format').selectOption('apng');
+  await expect(options).toHaveText(['Low · 128 colors', 'Balanced · 256 colors', 'Full color']);
 });
 
 test('icon-only text controls have descriptive accessible names', async ({ page }) => {

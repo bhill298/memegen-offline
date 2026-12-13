@@ -505,6 +505,16 @@ function processMeme(memeInfo) {
 
     function updateAnimationOutputOptions() {
         const outputFormat = $animationOutputFormat.val();
+        const labels = {
+            gif: ['Low · ½ size', 'Balanced · ⅔ size', 'Full size'],
+            webp: ['Low · 70', 'Balanced · 90', 'Full · lossless'],
+            apng: ['Low · 128 colors', 'Balanced · 256 colors', 'Full color'],
+        }[outputFormat];
+        if (labels) {
+            $animationQuality.find('option').each(function (index) {
+                this.textContent = labels[index];
+            });
+        }
         $animationQuality.val(
             outputFormat === 'webp' || outputFormat === 'apng' ? 'balanced' : 'full'
         );
